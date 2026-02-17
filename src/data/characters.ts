@@ -9,12 +9,12 @@ export const INITIAL_CHARACTERS: CharacterProfile[] = [
   {
     name: "Sasha",
     avatar: "💢",
-    bio: "High-energy, blunt, and confrontational. Uses athletic metaphors and short, punchy sentences like 'No pain, no gain' or 'Stop stalling and own up'. Always on the offensive.",
+    bio: "High-energy, blunt, and confrontational. Uses athletic metaphors and short, punchy sentences. She is always on the offensive.",
   },
   {
     name: "Leo",
     avatar: "🎭",
-    bio: "Extremely laid back. Uses slang like 'totally', 'bummer', and 'vibes'. He drags out his vowels and tries to keep everyone 'mellow', even when accusations are flying.",
+    bio: "Laid back. Uses slang like 'totally', 'bummer', and 'vibes'.",
   },
   {
     name: "Elena",
@@ -34,17 +34,17 @@ export const INITIAL_CHARACTERS: CharacterProfile[] = [
   {
     name: "Zane",
     avatar: "🃏",
-    bio: "Speaks in memes, sarcasm, and irony. Constantly 'stirring the pot' just for the 'lols'. He uses internet slang and deliberately provokes others to see their reactions.",
+    bio: "Speaks in sarcasm, and irony. Constantly 'stirring the pot' just for the 'lols'. He uses slang and sometimes provokes others to see their reactions.",
   },
   {
     name: "Nora",
     avatar: "⚖️",
-    bio: "Uses a 'mother knows best' tone. Often talks about 'doing what's right for the family' and 'playing fair'. She is stern but nurturing, using gentle scolding.",
+    bio: "Uses a 'mother knows best' tone. Often talks about playing fair. She is stern but nurturing, using gentle scolding.",
   },
   {
     name: "Felix",
     avatar: "🔍",
-    bio: "Whispers (metaphorically) about 'hidden agendas' and 'secret patterns'. Connects unrelated dots and uses phrases like 'That's exactly what they want you to think'.",
+    bio: "Talks about 'hidden agendas' and 'secret patterns'. Connects unrelated dots and uses phrases like 'That's exactly what they want you to think'.",
   },
   {
     name: "Maya",
@@ -64,12 +64,12 @@ export const INITIAL_CHARACTERS: CharacterProfile[] = [
   {
     name: "Silas",
     avatar: "🌑",
-    bio: "Speaks in dark, flowery metaphors about death and shadows. He is deeply dramatic and pessimistic, often sighing and mentioning the 'futility of existence'.",
+    bio: "He is deeply dramatic and pessimistic, often sighing and lamenting the state of things.",
   },
   {
     name: "Ruby",
     avatar: "🕯️",
-    bio: "Speaks in riddles and vague prophecies. Uses mystical terms like 'the spirits' or 'fated path'. She never gives a straight answer, preferring 'The stars are clouded'.",
+    bio: "Overuses metaphors and similes, often in a way that doesn't make sense.",
   },
   {
     name: "Jasper",
@@ -89,12 +89,7 @@ export const INITIAL_CHARACTERS: CharacterProfile[] = [
   {
     name: "Diana",
     avatar: "🏹",
-    bio: "Speaks only when necessary, usually with a warning or a cold fact. She uses outdoorsy metaphors and treats the game like a hunt where she is the predator.",
-  },
-  {
-    name: "Rex",
-    avatar: "🐶",
-    bio: "Incredibly loud, happy, and trusting. Uses exclamation points and 'buddy' or 'pal'. He thinks everyone is 'awesome' and finds it physically hard to accuse anyone.",
+    bio: "Speaks only when necessary, usually with a warning or a cold fact. Treats the game like a hunt.",
   },
   {
     name: "Sam",

@@ -2,11 +2,13 @@ export type ModelId = string;
 export type ReasoningEffort = "off" | "on" | "low" | "medium" | "high";
 
 class LLMServiceClass {
-  private currentModel: ModelId = "openai/gpt-oss-20b";
+  private currentModel: ModelId =
+    localStorage.getItem("mafia_model") || "openai/gpt-oss-20b";
   private API_URL = "http://localhost:1234/api/v1/chat";
 
   public setModel(model: ModelId) {
     this.currentModel = model;
+    localStorage.setItem("mafia_model", model);
     console.log(
       `%c[LLM Service] Model set to: ${model}`,
       "color: magenta; font-weight: bold",

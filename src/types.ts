@@ -1,3 +1,26 @@
+declare global {
+  class SpeechRecognition extends EventTarget {
+    constructor();
+    continuous: boolean;
+    interimResults: boolean;
+    lang: string;
+    start(): void;
+    stop(): void;
+  }
+
+  interface SpeechRecognitionEvent {
+    results: SpeechRecognitionResultList;
+  }
+
+  interface SpeechRecognitionErrorEvent {
+    error: string;
+  }
+
+  interface Window {
+    SpeechRecognition: typeof SpeechRecognition;
+  }
+}
+
 export const GAME_MASTER_ID = "system";
 
 export type Role = "Villager" | "Mafia" | "Doctor" | "Detective";
@@ -19,6 +42,7 @@ export interface Character extends CharacterProfile {
   role: Role;
   voice?: SpeechSynthesisVoice;
   isAlive: boolean;
+  isHuman: boolean;
   history: ChatMessage[]; // Personal history/memory
   death?: {
     day: number;
@@ -53,6 +77,12 @@ export type GamePhase =
   | "night_action"
   | "game_over";
 
+export interface HumanAction {
+  type: "vote" | "kill" | "save" | "investigate";
+  actorId: string;
+  targets: { id: string; name: string; avatar: string }[];
+}
+
 export interface GameState {
   phase: GamePhase;
   day: number;
@@ -62,4 +92,6 @@ export interface GameState {
   systemVoice?: SpeechSynthesisVoice;
   spokenInCurrentDay: string[];
   dayTimer: number; // Seconds remaining in the day discussion
+  humanAction: HumanAction | null;
+  votes: Record<string, string | "skip">; // voterId -> targetId
 }

@@ -302,7 +302,7 @@ Instructions:
       ? `State:\n${context}\n\nWho speaks first?`
       : `Story So Far:\n${context}\n\nWho speaks next?${lastSpeakerNote}`;
   const userPrompt = `${prompt} Allowed choices: ${alivePlayers
-    .filter((p) => p.id !== lastSpeakerId)
+    .filter((p) => p.id !== lastSpeakerId && !p.isHuman)
     .map((p) => p.id)
     .join(", ")}
 
