@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useMafiaGame } from "./hooks/useMafiaGame";
 import { Character, ChatMessage } from "./types";
-import { LLMService, ModelId } from "./services/LLMService";
+import { LLMService, ModelId, ReasoningEffort } from "./services/LLMService";
 import { INITIAL_CHARACTERS } from "./data/characters";
 import { Role } from "./types";
 
@@ -463,6 +463,9 @@ const App: React.FC = () => {
   const [shouldAutoScroll, setShouldAutoScroll] = useState(true);
 
   const [model, setModel] = useState<ModelId>(LLMService.getModel());
+  const [reasoningEffort, setReasoningEffortState] = useState<ReasoningEffort>(
+    LLMService.getReasoningEffort(),
+  );
   const [showThoughts, setShowThoughts] = useState(() => {
     const saved = localStorage.getItem("mafia_showThoughts");
     return saved !== null ? JSON.parse(saved) : false;
@@ -582,6 +585,14 @@ const App: React.FC = () => {
     setModel(newModel);
     setCustomModel(newModel);
     LLMService.setModel(newModel);
+  };
+
+  const handleReasoningEffortChange = (
+    e: React.ChangeEvent<HTMLSelectElement>,
+  ) => {
+    const newEffort = e.target.value as ReasoningEffort;
+    setReasoningEffortState(newEffort);
+    LLMService.setReasoningEffort(newEffort);
   };
 
   const handleCustomModelChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -744,6 +755,23 @@ const App: React.FC = () => {
                     <option value="none">Off</option>
                     <option value="speech">Speech Only</option>
                     <option value="all">Everything</option>
+                  </select>
+                </div>
+
+                <div className="flex items-center space-x-1 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">
+                    Reasoning
+                  </span>
+                  <select
+                    value={reasoningEffort}
+                    onChange={handleReasoningEffortChange}
+                    className="text-xs font-bold text-slate-600 bg-transparent border-none focus:outline-none cursor-pointer"
+                  >
+                    <option value="off">Off</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="on">On</option>
                   </select>
                 </div>
 

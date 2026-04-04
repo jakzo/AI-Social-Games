@@ -4,6 +4,8 @@ export type ReasoningEffort = "off" | "on" | "low" | "medium" | "high";
 class LLMServiceClass {
   private currentModel: ModelId =
     localStorage.getItem("mafia_model") || "openai/gpt-oss-20b";
+  private defaultReasoningEffort: ReasoningEffort =
+    (localStorage.getItem("mafia_reasoning_effort") as ReasoningEffort) || "low";
   private API_URL = "http://localhost:1234/api/v1/chat";
 
   public setModel(model: ModelId) {
@@ -19,13 +21,26 @@ class LLMServiceClass {
     return this.currentModel;
   }
 
+  public setReasoningEffort(effort: ReasoningEffort) {
+    this.defaultReasoningEffort = effort;
+    localStorage.setItem("mafia_reasoning_effort", effort);
+    console.log(
+      `%c[LLM Service] Default reasoning effort set to: ${effort}`,
+      "color: magenta; font-weight: bold",
+    );
+  }
+
+  public getReasoningEffort(): ReasoningEffort {
+    return this.defaultReasoningEffort;
+  }
+
   public async streamResponse(
     input: string,
     systemPrompt: string | undefined,
     onToken: (token: string) => void,
     onComplete: (fullText: string) => void,
     onError: (error: Error) => void,
-    reasoningEffort: ReasoningEffort = "low",
+    reasoningEffort?: ReasoningEffort,
     forceModel?: string,
     signal?: AbortSignal,
   ): Promise<{
@@ -58,7 +73,7 @@ class LLMServiceClass {
           temperature: 0.7,
           repeat_penalty: 1.15,
           store: false,
-          reasoning: reasoningEffort,
+          reasoning: reasoningEffort ?? this.defaultReasoningEffort,
         }),
       });
 
