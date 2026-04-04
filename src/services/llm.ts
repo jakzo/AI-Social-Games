@@ -325,7 +325,7 @@ DECISION: [ID of next speaker]`;
       (err: Error) => {
         throw err;
       },
-      undefined,
+      "off",
       undefined,
       signal,
     );
@@ -363,7 +363,7 @@ export async function assignVoices(
 Instructions:
 - Assign one unique voice to each character and one for the game master.
 - Match individual personalities/bios to voice names if they sound like they match gender and age.
-- Make sure to use the good voices first and only use the others if there are no good ones left.
+- Make sure to use the high quality voices first and only use the others if there are no high quality ones left.
 - Return ONLY a list in this format with one line per character:
 ID: [Character ID] | VOICE: [Voice Name]`;
 
@@ -376,10 +376,10 @@ ${characters
   .join("\n")}
 - ${GAME_MASTER_ID} (voice of the game master, narrator and other system messages)
 
-Good Voice Names:
+High Quality Voice Names:
 ${availableVoiceNames.filter((v) => goodVoiceNames.has(v)).join("\n")}
 
-Other Voice Names:
+Low Quality Voice Names:
 ${availableVoiceNames
   .filter((v) => !goodVoiceNames.has(v) && !badVoiceNames.has(v))
   .join("\n")}`;
@@ -394,7 +394,7 @@ ${availableVoiceNames
       (err: Error) => {
         throw err;
       },
-      undefined,
+      "off",
       undefined,
       signal,
     );
